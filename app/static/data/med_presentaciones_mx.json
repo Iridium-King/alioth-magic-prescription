@@ -1,0 +1,70 @@
+{
+  "revision": "2026-12-18",
+  "presentaciones": [
+    {
+      "nombre": "Acetilcisteína (200 mg/5 mL, Jarabe)", "via": "ORAL",
+      "fuente": "https://www.medicamentosplm.com.co/Home/productos/aflux.jarabe.listo.jarabe/348/101/80727/94",
+      "uso": "Solo para uso mucolítico en adultos. Confirma la indicación y la concentración del producto. No usar esta pauta en intoxicaciones.",
+      "pauta": {"dosis": "5 mL (200 mg)", "frecuencia": "CADA 8 HORAS", "indicaciones": "MEDIR CON EL DOSIFICADOR. NO EXCEDER 600 mg EN 24 HORAS."}
+    },
+    {
+      "nombre": "Paracetamol (500 mg, Tabletas)", "via": "ORAL",
+      "fuente": "https://www.medicamentosplm.com/Home/productos/tylenol_caplets_tabletas/2502/101/57686/210",
+      "pauta": {"dosis": "1 TABLETA (500 mg)", "frecuencia": "CADA 4 A 6 HORAS", "indicaciones": "NO EXCEDER 8 TABLETAS EN 24 HORAS. REVISAR OTROS MEDICAMENTOS QUE CONTENGAN PARACETAMOL."}
+    },
+    {
+      "nombre": "Paracetamol (650 mg, Tabletas)", "via": "ORAL",
+      "fuente": "https://www.farmaciasguadalajara.com/medicina/analgesicos/paracetamol-650-mg--24-tabletas-pharmalife.-1419420.html",
+      "pauta": {"dosis": "1 TABLETA (650 mg)", "frecuencia": "CADA 8 HORAS", "indicaciones": "NO EXCEDER 6 TABLETAS EN 24 HORAS. REVISAR OTROS MEDICAMENTOS QUE CONTENGAN PARACETAMOL."}
+    },
+    {
+      "nombre": "Paracetamol (750 mg, Tabletas)", "via": "ORAL",
+      "fuente": "https://www.farmaciasdesimilares.com/analgesia/"
+    },
+    {
+      "nombre": "Diclofenaco sódico (50 mg, Tabletas)", "via": "ORAL",
+      "fuente": "https://www.actuamed.com.mx/marca/19558",
+      "posologia": "Referencia en adultos para tabletas con capa entérica de 50 mg, vía oral. Dosis inicial habitual de 100 a 150 mg al día repartidos en 2 o 3 tomas. Individualizar y usar la menor dosis eficaz durante el menor tiempo necesario. Confirmar el tipo de liberación y la indicación."
+    },
+    {
+      "nombre": "Diclofenaco (100 mg, Tabletas de liberación prolongada)", "via": "ORAL",
+      "fuente": "https://rayere.com.mx/ippa/DOLFLAM_RETARD_19oct2018.pdf",
+      "pauta": {"dosis": "1 TABLETA (100 mg)", "frecuencia": "CADA 24 HORAS", "indicaciones": "TRAGAR LA TABLETA ENTERA. NO PARTIR NI MASTICAR. REVISAR OTROS ANTIINFLAMATORIOS."}
+    },
+    {
+      "nombre": "Diclofenaco (75 mg, Tabletas de liberación prolongada)", "via": "ORAL",
+      "fuente": "https://www.gob.mx/cms/uploads/attachment/file/995791/LMR_2025-01_Abril_2025.pdf"
+    },
+    {
+      "nombre": "Diclofenaco (1%, Gel)", "via": "TÓPICA",
+      "fuente": "https://www.gob.mx/cms/uploads/attachment/file/995791/LMR_2025-01_Abril_2025.pdf"
+    },
+    {
+      "nombre": "Diclofenaco (2%, Gel)", "via": "TÓPICA",
+      "fuente": "https://www.gob.mx/cms/uploads/attachment/file/995791/LMR_2025-01_Abril_2025.pdf"
+    },
+    {
+      "nombre": "Clotrimazol (1%, Crema)", "via": "TÓPICA",
+      "fuente": "https://www.medicamentosplm.com/home/productos/canesten-crema/22/101/71203/36",
+      "pauta": {"dosis": "APLICAR CAPA DELGADA EN EL ÁREA AFECTADA", "frecuencia": "2 A 3 VECES AL DÍA", "indicaciones": "USO CUTÁNEO. EVITAR CONTACTO CON LOS OJOS."}
+    },
+    {
+      "nombre": "Ketoconazol (2%, Crema)", "via": "TÓPICA",
+      "fuente": "https://www.medicamentosplm.com/Home/productos/nizoral.crema/84/101/8927/36",
+      "pauta": {"dosis": "APLICAR EN EL ÁREA AFECTADA Y ALREDEDOR", "frecuencia": "CADA 24 HORAS", "indicaciones": "USO CUTÁNEO. AJUSTAR DURACIÓN SEGÚN DIAGNÓSTICO Y RESPUESTA."}
+    },
+    {
+      "nombre": "Terbinafina (1%, Crema)", "via": "TÓPICA",
+      "fuente": "https://www.vademecum.es/mx/medicamentos/productos-comerciales/lamisil-crema-1-g-100-g/1223436"
+    },
+    {
+      "nombre": "Aciclovir (5%, Crema)", "via": "TÓPICA",
+      "fuente": "https://www.gob.mx/cms/uploads/attachment/file/265877/LMR_2017-11.pdf"
+    },
+    {
+      "nombre": "Mupirocina (2%, Ungüento)", "via": "CUTÁNEA",
+      "fuente": "https://www.medicamentosplm.com/home/productos/bactroban_unguento/64/101/6501/232",
+      "pauta": {"dosis": "APLICAR EN EL ÁREA AFECTADA", "frecuencia": "2 A 3 VECES AL DÍA", "indicaciones": "NO MEZCLAR CON OTRAS PREPARACIONES. USO CUTÁNEO; EVITAR OJOS Y MUCOSAS."}
+    }
+  ]
+}

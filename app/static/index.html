@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#012351">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png?v=2">
+  <title>Alioth Magic Prescription</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("recetario_theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/app.css?v=20.3">
+  <link rel="stylesheet" href="/css/print_sheet.css?v=19.6">
+</head>
+<body class="app-shell">
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <img src="/icons/icon-192.png?v=2" alt="A! MP" width="36" height="36" style="border-radius:9px;display:block;">
+      </div>
+      <div>
+        <div class="brand-title">ALIOTH MAGIC PRESCRIPTION</div>
+        <div class="brand-sub" id="topMedicoSub">Listo para emitir recetas</div>
+      </div>
+    </div>
+    <nav class="rx-perfiles" aria-label="Perfil del recetario">
+      <button type="button" data-perfil-rx="personal" aria-pressed="true">Personal</button>
+      <button type="button" data-perfil-rx="trabajo" aria-pressed="false">Trabajo</button>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-top btn-sm" id="btnNuevaReceta" title="Limpiar campos y empezar receta nueva">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+        Nueva
+      </button>
+      <button type="button" class="btn btn-top btn-sm" id="btnHistorial" title="Ver recetas guardadas">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        Historial
+      </button>
+      <button type="button" class="btn btn-top btn-sm" id="btnConfiguracion" title="Configuración">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 5h11m4 0h5M2 12h4m4 0h12M2 19h11m4 0h5"/><path d="M15 3v4M8 10v4M15 17v4"/></svg>
+        Configuración
+      </button>
+      <button type="button" class="btn btn-top btn-sm" id="btnFullscreen" title="Pantalla completa (F11)" aria-label="Pantalla completa"></button>
+      <button type="button" class="btn btn-top btn-sm" id="btnTheme" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"></button>
+    </div>
+  </header>
+
+  <section class="rx-inline-shell">
+    <div class="rx-action-bar no-print">
+      <div class="rx-action-info">
+        <strong id="inlineDocTitle">Receta médica</strong>
+        <div class="rx-format-tabs" id="inlineFormatoTabs" role="tablist" aria-label="Plantillas del recetario"></div>
+      </div>
+      <div class="rx-action-controls">
+        <button type="button" class="btn btn-sm rx-btn-dictar" id="inBtnDictar" aria-pressed="false" title="Dictar datos de la receta por voz">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          Dictar
+        </button>
+        <button type="button" class="btn btn-sm rx-btn-guardar" id="inBtnSave" title="Guardar receta en el historial">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Guardar
+        </button>
+        <div class="pm-zoom-wrap">
+          <button type="button" class="btn btn-sm" id="inZoomOut" title="Alejar">−</button>
+          <select id="inZoomSel" data-inline-zoom title="Zoom">
+            <option value="fit" selected>Ajustar</option>
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="1">100%</option>
+            <option value="1.25">125%</option>
+            <option value="1.5">150%</option>
+          </select>
+          <button type="button" class="btn btn-sm" id="inZoomIn" title="Acercar">+</button>
+        </div>
+        <select id="inOrientSel" class="rx-orient-sel" title="Orientación">
+          <option value="portrait">Vertical</option>
+          <option value="landscape">Horizontal</option>
+        </select>
+        <button type="button" class="btn btn-sm rx-btn-firmar" id="inBtnFirmar" title="Aplicar o quitar tu firma personal en el documento">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg>
+          Firmar
+        </button>
+        <button type="button" class="btn btn-sm rx-btn-pdf" id="inBtnPdf" title="Genera el PDF directamente en tu Escritorio sin abrir el panel de impresión">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          Generar PDF
+        </button>
+        <button type="button" class="btn btn-sm rx-btn-print" id="inBtnPrint" title="Abre el panel de impresión">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir
+        </button>
+      </div>
+    </div>
+    <div id="inlineRecetaBody" class="rx-inline-body">
+      <p class="text-muted" style="padding:24px;">Cargando recetario…</p>
+    </div>
+  </section>
+
+  <!-- Bloque de paciente que se inserta al inicio del editor inline -->
+  <template id="tplPacienteCard">
+    <section class="rx-pac-card" id="pacCard">
+      <div class="rx-pac-head">
+        <strong class="rx-sec-title"><span class="rx-sec-ico rx-ico-blue" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Datos del paciente</strong>
+      </div>
+      <div class="rx-pac-grid">
+        <div class="span-2 ac-wrap">
+          <label for="pacNombre">Nombre completo</label>
+          <input id="pacNombre" type="text" placeholder="Escribe para buscar en Excel o capturar manualmente" autocomplete="off">
+        </div>
+        <div>
+          <label for="pacEdad">Edad</label>
+          <input id="pacEdad" type="text" placeholder="Ej. 34 años" autocomplete="off">
+        </div>
+        <div>
+          <label for="pacFn">Fecha de nac.</label>
+          <input id="pacFn" type="date">
+        </div>
+        <div>
+          <label for="pacPeso">Peso (kg)</label>
+          <input id="pacPeso" type="number" min="0.1" step="0.1" placeholder="Opcional">
+        </div>
+        <div>
+          <label for="pacAlergias">Alergias</label>
+          <input id="pacAlergias" type="text" placeholder="Negadas / ..." autocomplete="off">
+        </div>
+        <div>
+          <span class="pac-sexo-titulo" id="pacSexoTitulo">Sexo</span>
+          <input id="pacSexo" type="hidden">
+          <div class="pac-sexo" role="group" aria-labelledby="pacSexoTitulo">
+            <button type="button" data-pac-sexo="Masculino" aria-pressed="false">Hombre</button>
+            <button type="button" data-pac-sexo="Femenino" aria-pressed="false">Mujer</button>
+            <button type="button" data-pac-sexo="Intersexual" aria-pressed="false" hidden>Intersexual</button>
+          </div>
+        </div>
+        <div>
+          <label for="pacFecha">Fecha de la receta / resumen</label>
+          <input id="pacFecha" type="date">
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script src="/js/api.js?v=16"></script>
+  <script src="/js/i18n.js?v=1"></script>
+  <script src="/js/qrcode.min.js"></script>
+  <script src="/js/qr_folio.js?v=19"></script>
+  <script src="/js/pediatria.js"></script>
+  <script src="/js/configurar_ia.js?v=19.4"></script>
+  <script src="/js/favoritos_receta.js?v=19.3"></script>
+  <script src="/js/recetario_helper.js?v=19.3"></script>
+  <script src="/js/print_dialog.js?v=10"></script>
+  <script src="/js/recetario_import.js?v=5"></script>
+  <script src="/js/tipografia_receta.js?v=19"></script>
+  <script src="/js/plantillas_diseno.js?v=19"></script>
+  <script src="/js/armador.js?v=19.1"></script>
+  <script src="/js/recetario_diseno.js?v=15"></script>
+  <script src="/js/recetario_personal.js?v=19.8"></script>
+  <script src="/js/dictado_receta.js?v=10"></script>
+  <script src="/js/excel_vinculos.js?v=19.1"></script>
+  <script src="/js/ventana.js?v=13"></script>
+  <script src="/js/app.js?v=19.8"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Alioth Magic Prescription",
+  "short_name": "A! MP",
+  "description": "Alioth Magic Prescription — Generador de recetas médicas con dictado por voz, plantillas personalizables y Excel (ALIOTH ADHD LABS)",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c17",
+  "theme_color": "#012351",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
