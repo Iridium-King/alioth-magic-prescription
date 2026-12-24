@@ -652,7 +652,7 @@ function abrirPanelAcerca(panel) {
     `<div class="amp-about-card">
       <div class="amp-about-logos">
         <img src="/icons/alioth-adhd-labs.png" alt="ALIOTH ADHD LABS" class="amp-about-org-logo">
-        <img src="/icons/icon-192.png?v=3" alt="Alioth Magic Prescription" class="amp-about-app-icon">
+        <img src="/icons/icon-192.png?v=4" alt="Alioth Magic Prescription" class="amp-about-app-icon">
       </div>
       <h2 style="margin:6px 0 2px;font-size:21px;color:var(--title-color);">Alioth Magic Prescription</h2>
       <p class="text-muted" style="margin:0 0 14px;font-size:13px;">ALIOTH ADHD LABS</p>
